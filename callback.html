@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok girişi – Fark Etmedin</title><link rel="stylesheet" href="stil.css"></head><body>
+<h1>TikTok girişi</h1><p id="d">Bilgisayardaki yükleme aracına yönlendiriliyor…</p>
+<script>
+// TikTok'tan gelen kodu, kanal sahibinin bilgisayarında bekleyen yerel araca aktarır. Site hiçbir şey kaydetmez.
+var q = location.search;
+var p = new URLSearchParams(q);
+if (p.get("code") || p.get("error")) {
+  location.replace("http://localhost:53682/tiktok" + q);
+} else {
+  document.getElementById("d").textContent = "Bu sayfa yalnızca TikTok girişinden sonra kullanılır. / This page is only used after TikTok login.";
+}
+</script></body></html>
